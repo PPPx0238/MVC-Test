@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>ประวัตินักเรียน</h2>
+  <p>{{ student.first_name }} {{ student.last_name }} ({{ student.student_id }})</p>
+  <table border="1" cellpadding="5">
+    <tr><th>รหัสวิชา</th><th>ชื่อวิชา</th><th>เกรด</th></tr>
+    {% for reg in student.registrations %}
+      <tr>
+        <td>{{ reg.subject.subject_code }}</td>
+        <td>{{ reg.subject.name }}</td>
+        <td>{{ reg.grade or '-' }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+{% endblock %}

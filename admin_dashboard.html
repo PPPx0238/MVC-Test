@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Admin Dashboard</h2>
+  <table border="1" cellpadding="5">
+    <tr><th>นักเรียน</th><th>วิชา</th><th>เกรด</th><th>Action</th></tr>
+    {% for reg in registrations %}
+      <tr>
+        <td>{{ reg.student.first_name }} {{ reg.student.last_name }}</td>
+        <td>{{ reg.subject.name }}</td>
+        <td>{{ reg.grade or '-' }}</td>
+        <td>
+          <form method="post" action="{{ url_for('admin_update_grade', reg_id=reg.id) }}">
+            <input type="text" name="grade" placeholder="A/B+/B/C+/C/D+/D/F" required>
+            <button type="submit">บันทึก</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
+{% endblock %}

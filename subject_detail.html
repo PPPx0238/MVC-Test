@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>{{ subject.name }} ({{ subject.subject_code }})</h2>
+  <p>หน่วยกิต : {{ subject.credits }}</p>
+  <p>ผู้สอน : {{ subject.instructor }}</p>
+  <p>จำนวนลงทะเบียน : {{ subject.current_enrolled }}{% if subject.capacity!=-1 %}/{{ subject.capacity }}{% endif %}</p>
+  {% if subject.prereq_code %}
+    <p>วิชาบังคับก่อน : {{ subject.prereq_code }}</p>
+  {% endif %}
+
+  {% if not prereq_ok %}
+    <div style="color:red">{{ prereq_msg }}</div>
+  {% endif %}
+  {% if not capacity_ok %}
+    <div style="color:red">ที่นั่งเต็ม</div>
+  {% endif %}
+
+  <form method="post" action="{{ url_for('register_subject', subject_id=subject.id) }}">
+    <button type="submit" {% if not prereq_ok or not capacity_ok %}disabled{% endif %}>ลงทะเบียน</button>
+  </form>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>ยินดีต้อนรับ {{ student.first_name }} {{ student.last_name }}</h2>
+  <h3>รายวิชาที่ยังไม่ได้ลงทะเบียน</h3>
+  <table border="1" cellpadding="5">
+    <tr><th>รหัส</th><th>ชื่อวิชา</th><th>หน่วยกิต</th><th>ที่นั่ง</th><th>Action</th></tr>
+    {% for s in subjects %}
+      <tr>
+        <td>{{ s.subject_code }}</td>
+        <td><a href="{{ url_for('subject_detail', subject_id=s.id) }}">{{ s.name }}</a></td>
+        <td>{{ s.credits }}</td>
+        <td>{% if s.capacity==-1 %}ไม่จำกัด{% else %}{{ s.current_enrolled }}/{{ s.capacity }}{% endif %}</td>
+        <td><a href="{{ url_for('subject_detail', subject_id=s.id) }}">รายละเอียด</a></td>
+      </tr>
+    {% endfor %}
+  </table>
+{% endblock %}
